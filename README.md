@@ -11,7 +11,7 @@ Hands-on SOC analyst practice by Aarav Raj. Alert triage, log analysis, and inci
 Kali Linux, Wazuh/Splunk, Wireshark, Linux/Windows logs
 
 ## Progress
-- [ ] Home lab with SIEM
+- [x] Home lab with SIEM
 - [x] Phishing investigation
 - [ ] Brute force detection
 - [ ] Malware beacon analysis
