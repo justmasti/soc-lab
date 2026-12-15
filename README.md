@@ -13,6 +13,6 @@ Kali Linux, Wazuh/Splunk, Wireshark, Linux/Windows logs
 ## Progress
 - [x] Home lab with SIEM
 - [x] Phishing investigation
-- [ ] Brute force detection
+- [x] Brute force detection
 - [ ] Malware beacon analysis
 - [ ] Privilege escalation detection
