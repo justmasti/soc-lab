@@ -25,6 +25,8 @@ Single-node Wazuh SIEM running in Docker on my Kali Linux laptop, with a Wazuh a
 - **Certificates folder "Permission denied":** the generator sets container-user ownership on `config/wazuh_indexer_ssl_certs/`. Use `sudo ls` to look; do not chmod it.
 - **Dashboard login:** uses the indexer admin account from `docker-compose.yml`, not the internal dashboard service account.
 
+- **Vulnerability Detection feed fills the disk:** Wazuh's `vd_updater/tmp` directory (inside the `wazuh_queue` volume) left ~18 GB of leftover download chunks after syncing its CVE feed, filling my disk to 100%. Fix: `sudo rm -rf` the contents of that `tmp/` folder (safe, confirmed no open file handles with `lsof` first). Found it by checking `docker system df -v` and `du` on each volume individually.
+
 ## Security notes
 - By default the stack publishes ports (443, 9200, 1514, 1515, 55000) on all interfaces, so anyone on the same network can reach them. The default admin password is public. Run it only on a trusted network, or bind ports to localhost.
 - Stop it when not in use: `docker compose down` (never `-v`, which deletes the data volumes).
