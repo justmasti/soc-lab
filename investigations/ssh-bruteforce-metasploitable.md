@@ -265,10 +265,9 @@ I also learned to investigate timestamp discrepancies and avoid treating alert c
 
 Supporting evidence for this investigation:
 
-- Medusa terminal output showing successful authentication.
-- Wazuh Rule 40112 alert details.
-- Wazuh Rule 40111 alert details.
-- Wazuh failed-authentication alert details.
-- Original Wazuh CSV export.
+- [Medusa successful authentication](evidence/ssh-bruteforce-metasploitable/medusa.png)
+- [Wazuh Rule 2502 - Failed authentication](evidence/ssh-bruteforce-metasploitable/rule-2502.png)
+- [Wazuh Rule 40111 - Multiple authentication failures](evidence/ssh-bruteforce-metasploitable/rule-40111.png)
+- [Wazuh Rule 40112 - Failures followed by success](evidence/ssh-bruteforce-metasploitable/rule-40112.png)
 
 **Conclusion:** Wazuh detected repeated SSH authentication failures followed by successful authentication during an authorised lab simulation. The investigation is classified as a true positive, with original evidence preserved for further analysis.
